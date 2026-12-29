@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RGN AI | RGN Laboratory</title>
+    <meta name="theme-color" content="#080808" />
+    <link rel="icon" href="logo.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;900&family=Chakra+Petch:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: #080808;
+        color: #f4f4f4;
+        font:
+          17px/1.6 "Chakra Petch",
+          sans-serif;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      .brand {
+        font-family: Orbitron, sans-serif;
+        line-height: 1.15;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      p {
+        color: #a8a8a8;
+      }
+      :focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+      }
+      #bg {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 5vw;
+        position: sticky;
+        top: 0;
+        background: #080808dd;
+        border-bottom: 1px solid #ffffff26;
+        z-index: 2;
+      }
+      .brand {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .brand img {
+        width: 44px;
+        height: 44px;
+        object-fit: contain;
+      }
+      header {
+        min-height: 90vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 50px 5vw;
+      }
+      .core {
+        width: min(440px, 84vw);
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+        position: relative;
+        perspective: 900px;
+      }
+      .core i {
+        position: absolute;
+        inset: 3%;
+        border: 1px solid #ffffff38;
+        border-radius: 50%;
+        animation: orbit 12s linear infinite;
+      }
+      .core i:nth-child(2) {
+        animation-delay: -4s;
+      }
+      .core i:nth-child(3) {
+        animation-delay: -8s;
+      }
+      .core i::after {
+        content: "";
+        position: absolute;
+        top: -6px;
+        left: 50%;
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 0 16px #fff;
+      }
+      .core img {
+        width: 62%;
+        height: 62%;
+        object-fit: contain;
+        filter: drop-shadow(0 0 30px #fff6);
+        transition: transform 0.15s;
+      }
+      h1 {
+        font-size: clamp(2.3rem, 7vw, 4.8rem);
+        text-shadow: 0 0 28px #fff6;
+        margin: 28px 0 12px;
+      }
+      .btn {
+        font:
+          500 0.85rem Orbitron,
+          sans-serif;
+        color: #f4f4f4;
+        background: #080808;
+        border: 1px solid #888;
+        padding: 12px 20px;
+        margin: 18px 8px 0 0;
+        cursor: pointer;
+        display: inline-block;
+        transition: 0.25s;
+        clip-path: polygon(
+          10px 0,
+          100% 0,
+          100% calc(100% - 10px),
+          calc(100% - 10px) 100%,
+          0 100%,
+          0 10px
+        );
+      }
+      .btn:hover,
+      .btn[aria-pressed="true"] {
+        background: #fff;
+        color: #000;
+      }
+      section {
+        max-width: 1150px;
+        margin: auto;
+        padding: 80px 5vw;
+      }
+      h2 {
+        font-size: clamp(1.5rem, 4vw, 2.4rem);
+        margin-bottom: 26px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+        gap: 18px;
+      }
+      .card {
+        border: 1px solid #ffffff2e;
+        background: #0c0c0cee;
+        padding: 28px;
+        border-radius: 28px 4px;
+        transition: 0.3s;
+      }
+      .card:first-child {
+        grid-column: 1/-1;
+      }
+      .card:hover {
+        border-color: #fff;
+        border-radius: 4px 28px;
+        box-shadow: 0 0 30px #ffffff26;
+      }
+      h3 {
+        font-size: 1rem;
+        margin-bottom: 10px;
+      }
+      #net {
+        display: block;
+        width: 100%;
+        max-width: 520px;
+        aspect-ratio: 1;
+        border: 1px solid #ffffff55;
+        background: #000;
+        margin-top: 18px;
+        cursor: crosshair;
+        touch-action: manipulation;
+      }
+      footer {
+        border-top: 1px solid #ffffff26;
+        padding: 36px 5vw;
+        color: #999;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      @keyframes orbit {
+        from {
+          transform: rotateX(70deg) rotateZ(0);
+        }
+        to {
+          transform: rotateX(70deg) rotateZ(360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <nav>
+      <a class="brand" href="#top"><img src="logo.png" alt="" />RGN AI</a
+      ><a href="https://rgnlabs.in">RGN Laboratory</a>
+    </nav>
+    <header id="top">
+      <div class="core">
+        <i></i><i></i><i></i
+        ><img id="logo" src="logo.png" alt="RGN AI emblem" />
+      </div>
+      <h1>RGN AI</h1>
+      <p>
+        Machine learning, intelligent systems and computational intelligence.
+      </p>
+      <a class="btn" href="#train">Train a neural network</a>
+    </header>
+    <section>
+      <h2>Areas of work</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Machine learning and deep learning</h3>
+          <p>
+            Models that learn patterns from data, from simple regressions to
+            deep networks.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Generative AI and large language models</h3>
+          <p>Systems that produce text, images and code.</p>
+        </article>
+        <article class="card">
+          <h3>Computer vision and NLP</h3>
+          <p>Helping machines interpret images and human language.</p>
+        </article>
+        <article class="card">
+          <h3>Reinforcement learning</h3>
+          <p>Agents that improve through actions and rewards.</p>
+        </article>
+        <article class="card">
+          <h3>AI agents and autonomous software</h3>
+          <p>Software that plans and carries out multi-step tasks.</p>
+        </article>
+        <article class="card">
+          <h3>MLOps and model deployment</h3>
+          <p>Shipping, monitoring and updating models reliably.</p>
+        </article>
+        <article class="card">
+          <h3>Data science and predictive analytics</h3>
+          <p>Turning data into insight and careful forecasts.</p>
+        </article>
+      </div>
+    </section>
+    <section id="train">
+      <h2>Train a tiny network</h2>
+      <p>
+        This real neural network learns in your browser. Choose a colour, click
+        the square to add points, and watch the boundary move.
+      </p>
+      <button class="btn" id="white" aria-pressed="true">White points</button
+      ><button class="btn" id="black" aria-pressed="false">Black points</button
+      ><button class="btn" id="random">Add random point</button
+      ><button class="btn" id="reset">Reset</button>
+      <canvas
+        id="net"
+        width="400"
+        height="400"
+        role="img"
+        aria-label="Neural network decision boundary. Use Add random point if you cannot click."
+      ></canvas>
+    </section>
+    <footer>
+      <span>© 2026 RGN Laboratory. All rights reserved.</span
+      ><a href="https://github.com/RGN-Laboratory">GitHub</a>
+    </footer>
+    <script>
+      const $ = (s) => document.querySelector(s),
+        still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+      const net = $("#net"),
+        n = net.getContext("2d"),
+        r = () => Math.random() * 2 - 1;
+      let H,
+        pts,
+        cls = 1,
+        steps = 0,
+        busy = false;
+      function init() {
+        H = Array.from({ length: 8 }, () => ({
+          a: r(),
+          b: r(),
+          c: r(),
+          v: r(),
+        }));
+        pts = [
+          [-1, -1, 1],
+          [1, 1, 1],
+          [-1, 1, 0],
+          [1, -1, 0],
+        ].map((p) => [p[0] * 1.2, p[1] * 1.2, p[2]]);
+        go();
+      }
+      let bias = 0;
+      function run(x, y) {
+        const h = H.map((u) => Math.tanh(u.a * x + u.b * y + u.c));
+        return [
+          1 / (1 + Math.exp(-H.reduce((s, u, i) => s + u.v * h[i], bias))),
+          h,
+        ];
+      }
+      function learn() {
+        const [x, y, t] = pts[(Math.random() * pts.length) | 0],
+          [p, h] = run(x, y),
+          d = (p - t) * 0.05;
+        H.forEach((u, i) => {
+          const g = d * u.v * (1 - h[i] * h[i]);
+          u.v -= d * h[i];
+          u.a -= g * x;
+          u.b -= g * y;
+          u.c -= g;
+        });
+        bias -= d;
+      }
+      function paint() {
+        for (let i = 0; i < 40; i++)
+          for (let j = 0; j < 40; j++) {
+            const v = (30 + run(i / 10 - 1.95, j / 10 - 1.95)[0] * 170) | 0;
+            n.fillStyle = `rgb(${v},${v},${v})`;
+            n.fillRect(i * 10, j * 10, 10, 10);
+          }
+        for (const [x, y, t] of pts) {
+          n.beginPath();
+          n.arc((x + 2) * 100, (y + 2) * 100, 7, 0, 7);
+          n.fillStyle = t ? "#fff" : "#000";
+          n.strokeStyle = t ? "#000" : "#fff";
+          n.lineWidth = 2;
+          n.fill();
+          n.stroke();
+        }
+      }
+      function tick() {
+        for (let i = 0; i < 60; i++) learn();
+        paint();
+        if (--steps > 0) requestAnimationFrame(tick);
+        else busy = false;
+      }
+      function go() {
+        steps = 300;
+        if (!busy) {
+          busy = true;
+          tick();
+        }
+      }
+      function add(x, y) {
+        pts.push([x, y, cls]);
+        if (pts.length > 80) pts.shift();
+        go();
+      }
+      net.onclick = (e) => {
+        const b = net.getBoundingClientRect();
+        add(
+          ((e.clientX - b.left) / b.width) * 4 - 2,
+          ((e.clientY - b.top) / b.height) * 4 - 2,
+        );
+      };
+      for (const [id, v] of [
+        ["white", 1],
+        ["black", 0],
+      ])
+        $("#" + id).onclick = () => {
+          cls = v;
+          $("#white").setAttribute("aria-pressed", v === 1);
+          $("#black").setAttribute("aria-pressed", v === 0);
+        };
+      $("#random").onclick = () => add(r() * 1.8, r() * 1.8);
+      $("#reset").onclick = () => {
+        bias = 0;
+        init();
+      };
+      init();
+      const cv = $("#bg"),
+        c = cv.getContext("2d");
+      let W,
+        T,
+        mx = 0;
+      const N = Array.from({ length: 55 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        z: 0.3 + Math.random() * 0.7,
+      }));
+      function draw(t) {
+        c.clearRect(0, 0, W, T);
+        const P = N.map((q) => ({
+          x: q.x * W + mx * q.z * 50,
+          y: (((q.y * T - scrollY * q.z * 0.3) % T) + T) % T,
+          z: q.z,
+        }));
+        P.forEach((a, i) => {
+          P.slice(i + 1).forEach((b) => {
+            const d = Math.hypot(a.x - b.x, a.y - b.y);
+            if (d < 140) {
+              c.strokeStyle = `rgba(255,255,255,${(1 - d / 140) * 0.2})`;
+              c.beginPath();
+              c.moveTo(a.x, a.y);
+              c.lineTo(b.x, b.y);
+              c.stroke();
+            }
+          });
+          const f = still ? 0 : Math.max(0, Math.sin(t / 600 + i * 2)) ** 12;
+          c.fillStyle = `rgba(255,255,255,${0.3 + f * 0.7})`;
+          c.beginPath();
+          c.arc(a.x, a.y, a.z * 2 + f * 4, 0, 7);
+          c.fill();
+        });
+        if (!still) requestAnimationFrame(draw);
+      }
+      function size() {
+        W = cv.width = innerWidth;
+        T = cv.height = innerHeight;
+        if (still) draw(0);
+      }
+      addEventListener("resize", size);
+      size();
+      if (!still) {
+        requestAnimationFrame(draw);
+        addEventListener("pointermove", (e) => {
+          mx = e.clientX / W - 0.5;
+          const my = e.clientY / T - 0.5;
+          $("#logo").style.transform =
+            `rotateY(${mx * 28}deg) rotateX(${-my * 28}deg)`;
+        });
+      }
+    </script>
+  </body>
+</html>
